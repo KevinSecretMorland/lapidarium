@@ -1,0 +1,2 @@
+import {erodeVolume} from './volume-erosion.js';
+self.onmessage=async({data})=>{try{const result=await erodeVolume(data.reference,data.config,progress=>self.postMessage({progress}));const buffers=new Set();for(const f of [...result.fragments,...result.referenceFragments])for(const key of ['positions','colors','indices','tags','base'])buffers.add(f[key].buffer);self.postMessage({result},[...buffers]);}catch(error){self.postMessage({error:error.message});}};

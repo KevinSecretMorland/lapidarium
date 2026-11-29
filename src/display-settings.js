@@ -1,0 +1,5 @@
+export const defaultPrefs={retainedColor:"#79db9b",projectedColor:"#ffb347",virtualColor:"#c397ff",showVirtual:true,selectedSize:6,matchSize:2,cloudSize:1.1,colorA:'#36e1dc',colorB:'#ffb347',matchColor:'#ff725e',lineColor:'#ffffff',lineWidth:1,background:'#141d20',panelColor:'#202c30',panelOpacity:1,panelFont:13,through:true,showLines:true,showSelected:true,showLabels:true,showFloor:true,showSidebar:true,showTable:true};
+
+export const defaultLayout={parametersPanel:{x:0,y:0,w:3,h:20},scenePanel:{x:3,y:0,w:9,h:12},matchesPanel:{x:3,y:12,w:9,h:8}};
+export function readSetting(key,fallback){try{return {...fallback,...JSON.parse(localStorage.getItem(key)||'{}')};}catch{return structuredClone(fallback);}}
+export function validLayout(layout){const boxes=Object.keys(defaultLayout).map(k=>layout[k]);return boxes.every(b=>b&&['x','y','w','h'].every(k=>Number.isInteger(b[k]))&&b.x>=0&&b.y>=0&&b.w>=3&&b.h>=4&&b.x+b.w<=12&&b.y+b.h<=24)&&boxes.every((a,i)=>boxes.every((b,j)=>i===j||a.x+a.w<=b.x||b.x+b.w<=a.x||a.y+a.h<=b.y||b.y+b.h<=a.y));}
